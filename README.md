@@ -1,6 +1,8 @@
 # Vibe Co-Driver
 
-[![Build with AI. Don't crash. A painted portrait of Probin in front of a road](gallery/front/front-page.webp)](gallery/index.html)
+[![Build with AI. Don't crash. A painted portrait of Probin in front of a road](gallery/front/front-page.webp)](https://gogoiprobintkd-sketch.github.io/Vibe-Co-Driver/)
+
+**[Open the live page](https://gogoiprobintkd-sketch.github.io/Vibe-Co-Driver/)** and scroll.
 
 **You build with AI. This makes the AI teach, check and brake.**
 
@@ -70,7 +72,7 @@ An app you cannot read is an app you cannot trust. The AI has to write code that
 
 ## The gallery
 
-Open `gallery/index.html` with a double click. The front page shows what the co-driver does, with a face that is painted again in every chapter. From there you reach the workshop with all projects.
+[Open it online](https://gogoiprobintkd-sketch.github.io/Vibe-Co-Driver/), or open `gallery/index.html` on your computer with a double click. The front page shows what the co-driver does, with a face that is painted again in every chapter. From there you reach the workshop with all projects.
 
 Every project has three parts: **UI**, to see it and why it is easy. **Code**, to follow one press of a button through the real files. **Security**, to see who might attack it and what stops them.
 

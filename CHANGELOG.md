@@ -3,6 +3,7 @@
 ## 1.2.0, 23 December 2026
 
 - **A new front page for the gallery.** Scroll through what the co-driver does, try the brake and the looks, and see what it built. The old gallery page is now the workshop.
+- **The gallery is online.** It opens as a website, also on a phone.
 
 ## 1.1.0, 23 December 2026
 
