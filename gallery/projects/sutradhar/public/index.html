@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The frame of the shop: menu and footer. js/main.js puts each page into "app". -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sutradhar Stationery</title>
+  <meta name="description" content="Notebooks, pens and desk items. Order online and pay cash on delivery.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#/">
+        <img src="/logo.svg" alt="" width="34" height="34">
+        <span>Sutradhar <span class="brand-more">Stationery</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#/" data-nav="shop">Shop</a>
+        <a href="#/track" data-nav="track">Track<span class="brand-more">&nbsp;order</span></a>
+        <a href="#/cart" data-nav="cart" class="cart-link">Cart <span id="cart-count" class="cart-count" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">Loading...</main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>Sutradhar is a made-up shop, built to show what Vibe Co-Driver can do.</p>
+      <p><a href="#/owner">Owner login</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

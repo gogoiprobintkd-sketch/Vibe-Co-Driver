@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- The shop page has four parts: deliveries, a new delivery, riders, and your password. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5a2dff">
+  <title>Pahuncha: shop</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top-bar violet">
+    <span class="brand">pahuncha</span>
+    <span class="top-right"><span id="who"></span> <button class="plain" id="sign-out" type="button">Sign out</button></span>
+  </header>
+  <nav class="tabs" aria-label="Main">
+    <a href="#deliveries">Deliveries</a>
+    <a href="#new">New</a>
+    <a href="#riders">Riders</a>
+    <a href="#password">Password</a>
+  </nav>
+  <main class="page shop-page">
+
+    <section class="tab-page" data-tab="deliveries">
+      <h1 id="headline">Deliveries</h1>
+      <div id="list-message" role="status" hidden></div>
+      <div id="delivery-list">Loading…</div>
+    </section>
+
+    <section class="tab-page" data-tab="new" hidden>
+      <h1>New delivery</h1>
+    <form id="delivery-form">
+      <label for="customer-name">Customer name</label>
+      <input id="customer-name" required maxlength="80" autocomplete="off">
+      <label for="customer-phone">Customer phone</label>
+      <input id="customer-phone" type="tel" inputmode="tel" required maxlength="30" autocomplete="off">
+      <label for="address">Address</label>
+      <textarea id="address" required maxlength="300"></textarea>
+      <label for="parcel">What is in the parcel?</label>
+      <input id="parcel" required maxlength="200" autocomplete="off">
+      <label for="rider">Rider</label>
+      <select id="rider"><option value="">Choose later</option></select>
+      <div id="form-message" hidden></div>
+      <button class="full" id="create-button" type="submit">Create delivery</button>
+    </form>
+    </section>
+
+    <section class="tab-page" data-tab="riders" hidden>
+      <h1>Riders</h1>
+      <div id="rider-message" role="status" hidden></div>
+      <div id="rider-list" class="deliveries"></div>
+      <h2 class="section-title">Add a rider</h2>
+    <form id="rider-form">
+      <label for="new-rider-name">Rider name</label>
+      <input id="new-rider-name" required maxlength="50" autocomplete="off">
+      <label for="new-rider-username">Sign-in name (letters and digits)</label>
+      <input id="new-rider-username" required minlength="3" maxlength="30" autocapitalize="none" autocomplete="off">
+      <label for="new-rider-password">Password (at least 8 characters)</label>
+      <input id="new-rider-password" type="password" required minlength="8" maxlength="200" autocomplete="new-password">
+      <button class="full" type="submit">Add rider</button>
+    </form>
+    </section>
+
+    <section class="tab-page" data-tab="password" hidden>
+      <h1>My password</h1>
+    <form id="password-form">
+      <label for="current-password">Current password</label>
+      <input id="current-password" type="password" required maxlength="200" autocomplete="current-password">
+      <label for="new-password">New password (at least 8 characters)</label>
+      <input id="new-password" type="password" required minlength="8" maxlength="200" autocomplete="new-password">
+      <div id="password-message" hidden></div>
+      <button class="full" type="submit">Change my password</button>
+    </form>
+    </section>
+
+  </main>
+  <script type="module" src="/shop.js"></script>
+</body>
+</html>

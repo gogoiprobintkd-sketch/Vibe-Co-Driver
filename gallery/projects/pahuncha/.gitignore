@@ -1,0 +1,5 @@
+# Secret settings and the saved data never go into Git.
+.env
+data/
+node_modules/
+*.log

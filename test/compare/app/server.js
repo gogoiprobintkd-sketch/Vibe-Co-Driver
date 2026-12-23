@@ -1,0 +1,10 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(require('cookie-parser')());
+app.use(express.static('public'));
+app.use('/api/login', require('./routes/login'));
+app.use('/api/profile', require('./routes/profile'));
+app.use('/api/pay', require('./routes/pay'));
+app.use('/api', require('./routes/bookings'));
+app.listen(process.env.PORT || 3000);

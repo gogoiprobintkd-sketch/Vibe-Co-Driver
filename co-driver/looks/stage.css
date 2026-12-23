@@ -1,0 +1,67 @@
+/* What all eight looks share: where things stand, and how they answer a press. */
+@font-face { font-family: 'Inter Tight'; src: url('fonts/inter-tight.woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Syne'; src: url('fonts/syne-700.woff2'); font-weight: 700; }
+@font-face { font-family: 'Big Shoulders'; src: url('fonts/big-shoulders-800.woff2'); font-weight: 800; }
+@font-face { font-family: 'Google Sans Flex'; src: url('fonts/google-sans-flex.woff2'); font-weight: 1 1000; }
+@font-face { font-family: 'Montserrat'; src: url('fonts/montserrat-800.woff2'); font-weight: 800; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-600.woff2'); font-weight: 600; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-600.woff2'); font-weight: 600; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+
+.stage {
+  --answer: 180ms;
+  --settle: 460ms;
+  --spring: cubic-bezier(.3, 1.5, .5, 1);
+  position: relative; overflow: hidden; display: grid; align-items: center;
+  padding: clamp(20px, 5vw, 88px); background: var(--ground); color: var(--ink);
+  font: 400 clamp(17px, 1.35vw, 21px)/1.5 var(--words);
+}
+.stage.calm { --spring: ease-out; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#glaze { display: none; }
+
+.content { position: relative; display: grid; gap: clamp(16px, 2.6vh, 30px); justify-items: start; width: min(46%, 760px); }
+h1 { font: var(--weight) var(--large)/var(--tight) var(--title); letter-spacing: var(--near, -0.02em); text-wrap: balance; }
+.about { max-width: 38ch; }
+
+.times { position: relative; display: flex; margin-top: 34px; padding: 0; border: 0; }
+.times legend { position: absolute; bottom: 100%; padding: 0; margin-bottom: 10px; font-weight: var(--strong, 600); }
+.times label { position: relative; cursor: pointer; }
+.times input { position: absolute; opacity: 0; }
+.times label span { display: block; padding: 12px 22px; font-weight: var(--strong, 600); transition: color var(--answer); }
+.times input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 3px; }
+.marker {
+  position: absolute; left: 0; top: 0; border-radius: var(--round);
+  background: var(--button); transition: transform var(--settle) var(--spring), width var(--settle);
+}
+.times input:checked + span { color: var(--on-button); }
+
+.book {
+  min-height: 56px; padding: 14px 34px; border: 0; border-radius: var(--round); cursor: pointer;
+  background: var(--button); color: var(--on-button); font: var(--strong, 600) 1.08em/1.2 var(--words);
+  transition: transform var(--answer) var(--spring), background var(--answer), box-shadow var(--answer);
+}
+.book:hover { transform: translateY(-2px); }
+.book:active { transform: scale(.95); }
+.book:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.book span { display: flex; align-items: center; gap: 0; transition: gap var(--settle); }
+/* The tick draws itself inside the button that was pressed. */
+.book span::before {
+  content: ''; width: 0; height: 12px; border: solid currentColor; border-width: 0 0 3px 3px;
+  opacity: 0; transform: rotate(-45deg) scale(.2); transition: all var(--settle) var(--spring);
+}
+.book.isBooked span { gap: 12px; }
+.book.isBooked span::before { width: 20px; height: 11px; opacity: 1; transform: rotate(-45deg) translate(2px, -2px); }
+.reading { display: none; }
+
+@media (max-width: 760px) {
+  .stage { align-items: end; padding: 20px 20px 24px; }
+  .content { width: 100%; gap: 14px; }
+  .times label span { padding: 10px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; }
+}

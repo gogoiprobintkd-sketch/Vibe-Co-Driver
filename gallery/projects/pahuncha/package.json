@@ -1,0 +1,12 @@
+{
+  "name": "pahuncha",
+  "version": "0.1.0",
+  "description": "Pahuncha: a small shop sends parcels with its own rider, and customers track them.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke-test.mjs"
+  },
+  "engines": { "node": ">=22.5" }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Pahuncha",
+  "short_name": "Pahuncha",
+  "description": "Parcel delivery for a small shop, its riders and its customers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5a2dff",
+  "theme_color": "#5a2dff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

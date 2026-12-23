@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-23",
+  "list": {
+    "supabase": { "for": "database, login and files", "url": "https://mcp.supabase.com/mcp?read_only=true", "ref": "project_ref", "note": "read-only. Use a test project.", "docs": "https://supabase.com/docs/guides/getting-started/mcp" },
+    "neon": { "for": "Postgres database", "url": "https://mcp.neon.tech/mcp?readonly=true", "note": "read-only. The company recommends it for development and testing, not for live data.", "docs": "https://neon.com/docs/ai/neon-mcp-server" },
+    "firebase": { "for": "database, login and hosting by Google", "command": "npx", "args": ["-y", "firebase-tools@latest", "mcp"], "note": "can change things. Use a test project.", "docs": "https://firebase.google.com/docs/ai-assistance/mcp-server" },
+    "vercel": { "for": "hosting: deployments and error logs", "url": "https://mcp.vercel.com", "note": "look at what it asks to do before saying yes.", "docs": "https://vercel.com/docs/mcp/vercel-mcp" },
+    "netlify": { "for": "hosting: sites and deployments", "url": "https://mcp.netlify.com/mcp", "note": "can change your site.", "docs": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/" },
+    "cloudflare": { "for": "hosting, storage and domains", "url": "https://mcp.cloudflare.com/mcp", "note": "can change your account. Give it the smallest permission.", "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/" },
+    "stripe": { "for": "payments", "url": "https://mcp.stripe.com", "note": "choose only the sandbox (test) account when you sign in.", "docs": "https://docs.stripe.com/mcp" },
+    "razorpay": { "for": "payments in India", "command": "npx", "args": ["-y", "mcp-remote@0.18.3", "https://mcp.razorpay.com/mcp"], "note": "use test mode only.", "docs": "https://github.com/razorpay/razorpay-mcp-server" },
+    "github": { "for": "saved versions online, issues", "url": "https://api.githubcopilot.com/mcp/", "note": "can change your repos. Plain Git is enough for most small projects.", "docs": "https://github.com/github/github-mcp-server" },
+    "playwright": { "for": "a browser, so the AI can click through your app and see it", "command": "npx", "args": ["-y", "@playwright/mcp@latest"], "note": "use it on your own app.", "docs": "https://github.com/microsoft/playwright-mcp" }
+  }
+}

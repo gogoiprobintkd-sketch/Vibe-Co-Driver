@@ -1,0 +1,107 @@
+/* The eight looks. Each one sets its own ground, letters, corners and weight, and changes only what it must. */
+[data-look=quiet] {
+  --ground: #ffffff; --ink: #14181f; --button: #14181f; --on-button: #ffffff; --round: 3px;
+  --title: 'Inter Tight'; --words: 'Inter Tight'; --weight: 400; --strong: 500; --tight: 1.06;
+  --large: clamp(38px, 4.9vw, 82px); --near: -0.035em;
+}
+[data-look=quiet] .times { border-bottom: 1px solid #c9ced6; }
+[data-look=quiet] .marker { background: none; border-bottom: 2px solid var(--main); border-radius: 0; }
+[data-look=quiet] .times input:checked + span { color: var(--ink); }
+[data-look=quiet] .times label:first-of-type span { padding-left: 0; }
+[data-look=quiet] .book.isBooked { background: var(--main); color: var(--on-main); }
+
+[data-look=living] {
+  --ground: var(--main); --ink: #ffffff; --button: #ffffff; --on-button: #14110f; --round: 99px;
+  --title: 'Syne'; --words: 'Inter Tight'; --weight: 700; --tight: .96; --large: clamp(44px, 8.6vw, 152px); --near: -0.05em;
+}
+[data-look=living] #glaze { display: block; }
+[data-look=living] #drawing { display: none; }
+[data-look=living] .content { width: min(100%, 1400px); }
+[data-look=living] .content > * { text-shadow: 0 1px 24px rgb(0 0 0 / .3); }
+[data-look=living] .times { padding: 5px; border-radius: 40px; }
+
+[data-look=bold] {
+  --ground: var(--main); --ink: var(--on-main); --button: #14110f; --on-button: #ffffff; --round: 0;
+  --title: 'Big Shoulders'; --words: 'Google Sans Flex'; --weight: 800; --strong: 750; --tight: .84;
+  --large: clamp(64px, 11.4vh, 176px); --near: -0.01em;
+}
+[data-look=bold]::after { content: ''; position: absolute; inset: 0 0 0 58%; background: #e5341d; z-index: 0; }
+[data-look=bold] #drawing { z-index: 1; }
+[data-look=bold] .content { z-index: 2; }
+[data-look=bold] h1 { text-transform: uppercase; }
+[data-look=bold] .times { outline: 4px solid #14110f; }
+[data-look=bold] .book { padding: 18px 44px; font-size: 1.3em; }
+
+[data-look=glass] {
+  --ground: #2a1a4a; --ink: #ffffff; --button: #ffffff; --on-button: #2a1a4a; --round: 18px;
+  --title: 'Google Sans Flex'; --words: 'Google Sans Flex'; --weight: 560; --tight: 1.05; --large: clamp(34px, 4.2vw, 68px);
+}
+[data-look=glass] .content {
+  padding: clamp(20px, 3vw, 48px); border-radius: 36px; background: rgb(35 16 62 / .42);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 0 0 1px rgb(255 255 255 / .18);
+  backdrop-filter: blur(26px) saturate(1.5);
+}
+[data-look=glass] .times { border-radius: 18px; background: rgb(255 255 255 / .16); }
+
+[data-look=object] {
+  --ground: linear-gradient(#e9edf2 62%, #cdd5df 62.2%, #dfe5ec); --ink: #171c26; --button: var(--main); --on-button: var(--on-main);
+  --round: 16px; --title: 'Montserrat'; --words: 'Google Sans Flex'; --weight: 800; --tight: 1;
+  --large: clamp(36px, 4.9vw, 82px); --near: -0.04em;
+}
+[data-look=object] .times { gap: 0; border-radius: 18px; }
+[data-look=object] .times label { background: #ffffff; }
+[data-look=object] .times label:first-of-type { border-radius: 16px 0 0 16px; }
+[data-look=object] .times label:last-of-type { border-radius: 0 16px 16px 0; }
+[data-look=object] .marker { z-index: 1; }
+[data-look=object] .times label span { position: relative; z-index: 2; }
+[data-look=object] .book { box-shadow: 0 7px 0 color-mix(in srgb, var(--main) 55%, black); }
+[data-look=object] .book:hover { transform: translateY(2px); box-shadow: 0 5px 0 color-mix(in srgb, var(--main) 55%, black); }
+[data-look=object] .book:active { transform: translateY(7px); box-shadow: 0 0 0 color-mix(in srgb, var(--main) 55%, black); }
+
+[data-look=playful] {
+  --ground: #ffe45c; --ink: #2b1238; --button: #2b1238; --on-button: #ffffff; --round: 99px;
+  --title: 'Google Sans Flex'; --words: 'Google Sans Flex'; --weight: 900; --strong: 750; --tight: .98;
+  --large: clamp(40px, 5.6vw, 96px); --near: -0.045em;
+}
+[data-look=playful]::before {
+  content: ''; position: absolute; left: 50%; bottom: -34vw; width: 72vw; height: 72vw; border-radius: 50%; background: #7ed9ff;
+}
+[data-look=playful] .times { padding: 5px; border-radius: 99px; background: #ffffff; }
+[data-look=playful] .marker { background: var(--main); }
+[data-look=playful] .times input:checked + span { color: var(--on-main); }
+[data-look=playful] .book:hover { transform: rotate(-2deg) scale(1.05); }
+
+[data-look=magazine] {
+  --ground: #ffffff; --ink: #14110f; --button: #14110f; --on-button: #ffffff; --round: 0;
+  --title: 'Fraunces'; --words: 'Inter Tight'; --weight: 600; --tight: .94; --large: clamp(46px, 6.5vw, 112px); --near: -0.045em;
+}
+[data-look=magazine]::before { content: ''; position: absolute; inset: 0 0 0 60%; background: var(--main); }
+[data-look=magazine] .content { width: min(66%, 1080px); }
+[data-look=magazine] h1 { position: relative; }
+[data-look=magazine] .about { font-size: 1.12em; max-width: 34ch; }
+[data-look=magazine] .marker { background: var(--main); }
+[data-look=magazine] .times input:checked + span { color: var(--on-main); }
+
+[data-look=instrument] {
+  --ground: #10201f; --ink: #eaf4f1; --button: var(--main); --on-button: var(--on-main); --round: 6px;
+  --title: 'Barlow Condensed'; --words: 'Inter Tight'; --weight: 600; --tight: .98; --large: clamp(42px, 5.6vw, 92px); --near: -0.01em;
+}
+[data-look=instrument] .times { background: #1c3331; border-radius: 6px; }
+[data-look=instrument] .reading {
+  position: absolute; right: clamp(20px, 4vw, 70px); bottom: clamp(20px, 4vh, 48px); display: block; text-align: right;
+}
+[data-look=instrument] .reading span {
+  display: inline-block; color: var(--main); font: 600 clamp(44px, 6vw, 96px)/1 'Barlow Condensed';
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  [data-look=bold]::after { inset: 0 0 68% 0; }
+  [data-look=bold] { --large: clamp(44px, 13.6vw, 72px); }
+  [data-look=magazine]::before { inset: 0 0 64% 0; }
+  [data-look=magazine] { --large: clamp(40px, 11.6vw, 64px); }
+  [data-look=magazine] .content, [data-look=living] .content { width: 100%; }
+  [data-look=playful]::before { left: 20%; bottom: auto; top: 26vh; width: 130vw; height: 130vw; }
+  [data-look=instrument] .reading { top: 20px; bottom: auto; right: auto; left: 20px; text-align: left; }
+  [data-look=object] { --ground: linear-gradient(#e9edf2 32%, #cdd5df 32.2%, #dfe5ec); }
+}

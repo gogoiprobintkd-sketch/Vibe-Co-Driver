@@ -1,0 +1,4 @@
+# Real shop data and first passwords stay on this computer only.
+data/
+.env
+node_modules/

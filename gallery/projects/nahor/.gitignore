@@ -1,0 +1,4 @@
+# Secrets and real visitor data never go into Git.
+.env
+data/
+node_modules/

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The owner page: sign in with the owner password, then see every tasting request. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nahor: owner page</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/look.css">
+  <link rel="stylesheet" href="/owner.css">
+</head>
+<body class="owner-body">
+  <main class="owner-wrap">
+    <a class="logo" href="/">nahor</a>
+    <h1 class="owner-title">Who wants to taste?</h1>
+
+    <!-- Shown when the owner is not signed in -->
+    <section id="loginBox" class="owner-box" hidden>
+      <p>The owner password is in the file <strong>.env</strong> on the computer that runs the website.</p>
+      <form id="loginForm" class="form">
+        <label for="ownerPassword">Owner password</label>
+        <input id="ownerPassword" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Sign in</button>
+        <p id="loginMessage" class="owner-message" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Shown after sign in -->
+    <section id="requestsBox" hidden>
+      <div class="owner-bar">
+        <p id="requestCount"></p>
+        <button class="button button-small" id="logoutButton" type="button">Sign out</button>
+      </div>
+      <p id="emptyMessage" class="owner-box" hidden>No tasting requests yet. They will appear here.</p>
+      <ul id="requestList" class="request-list"></ul>
+    </section>
+
+    <p id="loadingMessage">Loading...</p>
+    <p><a class="owner-back" href="/">Back to the website</a></p>
+  </main>
+  <script src="/owner.js"></script>
+</body>
+</html>

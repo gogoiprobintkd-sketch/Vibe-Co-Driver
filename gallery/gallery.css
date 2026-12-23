@@ -1,0 +1,93 @@
+/* The gallery looks like a drive: green road signs on both ends, and one colourful stretch for each app. */
+:root { --sign: #006a43; }
+
+html { scroll-behavior: smooth; }
+body { background: var(--sign); color: white; font-size: 18px; }
+a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+h1, h2 { font: 800 clamp(48px, 8vw, 96px)/.92 "Big Shoulders", sans-serif; text-wrap: balance; }
+h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+.quiet { padding: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.sign { margin: clamp(12px, 2vw, 24px); padding: clamp(24px, 5vw, 64px); border: 5px solid white; border-radius: 28px; }
+.sign > p { max-width: 62ch; margin-top: 20px; font-size: 20px; }
+.sign h1, .sign h2 { max-width: 14ch; }
+.directions { margin-top: 40px; border-top: 5px solid white; }
+.directions a { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 8px 24px; align-items: baseline; padding: 14px 0; border-bottom: 2px solid white; text-decoration: none; }
+.directions strong { font: 800 38px/1 "Big Shoulders", sans-serif; }
+.directions span { font-weight: 500; }
+.directions a:hover strong { text-decoration: underline; text-decoration-thickness: 4px; }
+
+/* Each project and each app brings its own two colours. */
+.app { background: var(--back); color: var(--front); }
+#nahor { --back: #b3200c; --front: #ffffff; }
+#sutradhar { --back: #ffffff; --front: #10182b; }
+#pahuncha { --back: #5a2dff; --front: #ffffff; }
+#godaam { --back: #003941; --front: #ffffff; }
+#dabba { --back: #ffc42e; --front: #0d3f2b; }
+#kesh { --back: #3b0a40; --front: #ffffff; }
+#rekha { --back: #1a3be8; --front: #ffffff; }
+#hisaab { --back: #ff6a1f; --front: #1d0f05; }
+.inside { max-width: 1180px; margin: auto; padding: clamp(48px, 8vw, 96px) clamp(18px, 4vw, 40px); min-height: 900px; }
+.about { margin-top: 12px; font-size: 22px; max-width: 40ch; }
+
+.tabs { display: flex; gap: 4px; margin: 30px 0; border-bottom: 4px solid; }
+.tabs button { min-height: 52px; padding: 0 clamp(16px, 4vw, 34px); border-radius: 12px 12px 0 0; background: none; font-size: 20px; font-weight: 700; }
+.tabs button[aria-selected="true"] { background: var(--front); color: var(--back); }
+.points { display: grid; gap: 10px; margin-bottom: 32px; padding-left: 20px; list-style: disc; }
+
+.screens { display: grid; grid-template-columns: 390px 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.phone { width: 100%; height: 760px; border: 10px solid #101010; border-radius: 38px; background: white; }
+
+/* Pictures of a full project: the computer screen, with the phones standing beside it. */
+.shots { display: grid; grid-template-columns: minmax(0, 1fr) 25%; gap: clamp(14px, 2.5vw, 30px); align-items: end; margin-bottom: 44px; }
+.shots-3 { grid-template-columns: minmax(0, 1fr) 20% 20%; }
+.shot { display: block; width: 100%; height: auto; border-radius: 12px; }
+.shot-phone { border: 6px solid #101010; border-radius: 26px; }
+#sutradhar .shot-wide { outline: 2px solid #d5d9e2; }
+.two-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 60px; }
+.request { margin-bottom: 26px; }
+pre { overflow-x: auto; margin: 0 0 12px; padding: 16px 20px; border-radius: 12px; background: #101010; color: white; font: 16px/1.5 ui-monospace, Consolas, monospace; }
+.security > pre { max-width: 620px; margin-bottom: 30px; }
+
+.reader { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; }
+.story { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.story li { counter-increment: step; }
+.story button { position: relative; width: 100%; padding: 12px 0 12px 40px; border-bottom: 2px solid; background: none; text-align: left; }
+.story button::before { content: counter(step); position: absolute; left: 0; font: 800 28px/1 "Big Shoulders", sans-serif; }
+.story button:hover { text-decoration: underline; }
+.paper { background: white; color: #16181d; border-radius: 14px; overflow: hidden; }
+.files { display: flex; flex-wrap: wrap; background: #e4e8ec; }
+.files button { padding: 0 16px; background: none; font-size: 16px; font-weight: 600; }
+.files button[aria-pressed="true"] { background: white; }
+.code { position: relative; height: 660px; overflow: auto; padding: 16px 0; font: 15px/1.6 ui-monospace, Consolas, monospace; }
+.line { display: grid; grid-template-columns: 52px 1fr; }
+.number { color: #68707a; text-align: right; padding-right: 16px; user-select: none; }
+.line code { font: inherit; white-space: pre-wrap; padding-right: 16px; }
+.comment { color: #00693f; font-weight: 600; }
+.marked { background: #fff0b8; }
+
+.lead { margin-bottom: 22px; }
+.attacks { margin-bottom: 40px; border-top: 2px solid; }
+.attack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; padding: 26px 0; border-bottom: 2px solid; }
+.attack h3 { font-size: 24px; }
+.protection { margin: 8px 0 16px; font-weight: 700; }
+.attack-button { padding: 0 22px; border-radius: 22px; background: var(--front); color: var(--back); font-weight: 700; }
+.result { align-self: center; min-height: 170px; display: grid; gap: 8px; align-content: center; }
+.result .quiet { justify-self: start; }
+.stopped, .got-through { justify-self: start; padding: 4px 14px; border: 4px solid; border-radius: 10px; font: 800 34px/1.1 "Big Shoulders", sans-serif; }
+.message { font: 15px/1.5 ui-monospace, Consolas, monospace; }
+
+@media (max-width: 860px) {
+  .screens, .reader, .attack, .two-sides { grid-template-columns: minmax(0, 1fr); }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; }
+  .shot-wide { grid-column: 1 / -1; }
+  .shots-2 .shot-phone { grid-column: 1 / -1; width: 62%; }
+  .shot-phone { border-width: 4px; border-radius: 20px; }
+  .phone { height: 700px; border-width: 6px; border-radius: 26px; }
+  .code { height: 520px; font-size: 14px; }
+  .line { grid-template-columns: 40px 1fr; }
+  .number { padding-right: 10px; }
+  .result { min-height: 0; }
+  .directions a { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

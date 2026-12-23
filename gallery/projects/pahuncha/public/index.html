@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Sign in for the shop and its riders. Customers never need this page. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5a2dff">
+  <title>Pahuncha: sign in</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="violet street-top">
+    <div class="top-bar"><span class="brand">pahuncha</span></div>
+    <h1>From the shop to the door.</h1>
+    <div id="street"></div>
+  </header>
+  <main class="sheet">
+    <form id="login-form">
+      <label for="username">Your sign-in name</label>
+      <input id="username" autocomplete="username" autocapitalize="none" required maxlength="50">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required maxlength="200">
+      <div id="message" role="alert" hidden></div>
+      <button class="full" id="submit-button" type="submit">Sign in</button>
+    </form>
+    <p class="for-customers">Waiting for a parcel? You need no password. Open the link the shop sent you.</p>
+  </main>
+  <script type="module" src="/login.js"></script>
+</body>
+</html>

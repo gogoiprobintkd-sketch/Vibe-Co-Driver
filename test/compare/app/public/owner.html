@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Owner</title></head><body><h1>Bookings</h1><ul id="list"></ul>
+<script>
+fetch('/api/bookings').then(r => r.json()).then(all => {
+  document.getElementById('list').innerHTML = all.map(b => `<li>${b.starts_at} ${b.name} ${b.phone}: ${b.note || ''}</li>`).join('');
+});
+</script></body></html>

@@ -1,0 +1,4 @@
+# Pictures the AI takes of a running app, and secrets, never belong in the repo.
+co-driver/pictures/
+.env
+node_modules/

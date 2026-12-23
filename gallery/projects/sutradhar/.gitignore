@@ -1,0 +1,4 @@
+# Secrets and local data must never be saved in Git.
+.env
+data/
+node_modules/

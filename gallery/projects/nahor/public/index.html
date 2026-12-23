@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- The Nahor home page: opening screen, story, the four chai and the tasting form.
+     The moving chai behind everything is drawn by liquid.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nahor: chai from Assam</title>
+  <meta name="description" content="Nahor is a new chai from Assam. Meet the four chai and book a tasting.">
+  <meta name="theme-color" content="#3d0703">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/look.css">
+  <link rel="stylesheet" href="/home.css">
+  <script type="module" src="/home.js"></script>
+</head>
+<body>
+
+<canvas id="liquid" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#top">nahor</a>
+  <nav aria-label="Main">
+    <a class="top-link" href="#story">Story</a>
+    <a class="top-link" href="#chai">Four chai</a>
+    <a class="button button-small" href="#tasting">Book a tasting</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="opening">
+    <h1 class="wordmark"><span>nahor</span></h1>
+    <div class="opening-words">
+      <p class="opening-line">Chai from Assam, strong enough to stop you for a minute.</p>
+      <p class="hint">Move across the screen to stir it.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="flower-place"><svg id="flower" viewBox="-200 -200 400 400" role="img" aria-label="A white nahor flower with a golden heart"></svg></div>
+    <div class="story-words">
+      <h2>Named after a tree that starts out red.</h2>
+      <p>The nahor grows across Assam. Its new leaves come out red. Its white flowers open around a heart of gold.</p>
+      <p>We wanted a chai like that. Red in the glass, bright in the morning, and impossible to mistake for anything else.</p>
+    </div>
+  </section>
+
+  <section class="chai" id="chai">
+    <h2>Pick one. The whole page turns into it.</h2>
+    <ul class="chai-list">
+      <li>
+        <button class="chai-name" data-chai="gold" aria-expanded="true" aria-controls="about-gold">Morning Gold</button>
+        <div class="chai-about" id="about-gold">
+          <p>Strong and malty. Made for milk, ginger and a second cup.</p>
+          <p class="chai-facts"><span>Strength 5 of 5</span><span>Best at breakfast</span></p>
+        </div>
+      </li>
+      <li>
+        <button class="chai-name" data-chai="mist" aria-expanded="false" aria-controls="about-mist">River Mist</button>
+        <div class="chai-about" id="about-mist" hidden>
+          <p>A green tea, light and a little sweet. Drink it without milk.</p>
+          <p class="chai-facts"><span>Strength 2 of 5</span><span>Best in the afternoon</span></p>
+        </div>
+      </li>
+      <li>
+        <button class="chai-name" data-chai="ember" aria-expanded="false" aria-controls="about-ember">Ember Spice</button>
+        <div class="chai-about" id="about-ember" hidden>
+          <p>Ginger, cardamom and clove in a bold black tea.</p>
+          <p class="chai-facts"><span>Strength 4 of 5</span><span>Best on a cold evening</span></p>
+        </div>
+      </li>
+      <li>
+        <button class="chai-name" data-chai="bloom" aria-expanded="false" aria-controls="about-bloom">Dusk Bloom</button>
+        <div class="chai-about" id="about-bloom" hidden>
+          <p>Soft flowers and a touch of honey. Slow down with this one.</p>
+          <p class="chai-facts"><span>Strength 3 of 5</span><span>Best at sunset</span></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tasting" id="tasting">
+    <div class="tasting-words">
+      <h2>Come and taste all four.</h2>
+      <p>Leave your name and number. We call you, and together we find a day.</p>
+    </div>
+    <form id="tasting-form" class="form" novalidate>
+      <label for="visitor-name">Your name</label>
+      <input id="visitor-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+
+      <label for="visitor-phone">Mobile number</label>
+      <input id="visitor-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+
+      <!-- A trap for robots. People never see this box, robots fill it in. -->
+      <div class="robot-trap" aria-hidden="true">
+        <label for="visitor-website">Leave this empty</label>
+        <input id="visitor-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="button" type="submit">Book my tasting</button>
+      <p class="form-message" id="tasting-message" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Nahor is a made-up brand, built to show what Vibe Co-Driver can do.</p>
+  <a href="/owner">Owner page</a>
+</footer>
+
+</body>
+</html>

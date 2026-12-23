@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- The page a customer opens from their link. track.js fills it. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5a2dff">
+  <meta name="robots" content="noindex">
+  <title>Pahuncha: your parcel</title>
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="violet street-top">
+    <div class="top-bar"><span class="brand">pahuncha</span></div>
+    <h1 id="headline" aria-live="polite">Looking for your parcel…</h1>
+    <div id="street"></div>
+  </header>
+  <main class="sheet tracking-sheet">
+    <div id="message" role="alert" hidden></div>
+    <div id="parcel" class="tracking"></div>
+  </main>
+  <script type="module" src="/track.js"></script>
+</body>
+</html>

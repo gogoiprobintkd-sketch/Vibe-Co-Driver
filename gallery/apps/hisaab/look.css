@@ -1,0 +1,36 @@
+/* The look of Hisaab: a bright orange bag, black ink, and one long white receipt. */
+:root { --orange: #ff6a1f; --ink: #1d0f05; }
+
+body { background: var(--orange); color: var(--ink); }
+h1 { font: 800 58px/.95 "Big Shoulders", sans-serif; }
+.small-title { font-size: 46px; margin: 12px 0 20px; }
+h2 { font: 800 30px/1 "Big Shoulders", sans-serif; margin: 34px 0 14px; }
+.people { margin-top: 8px; font-weight: 600; }
+.quiet { padding: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.main-button { width: 100%; min-height: 58px; border-radius: 10px; background: var(--ink); color: white; font-weight: 700; }
+.headline { margin: 26px 0; font: 800 40px/1 "Big Shoulders", sans-serif; }
+
+.payments { margin: 26px 0 24px; border-top: 3px solid; }
+.payments li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 3px solid; }
+.payments strong { font: 800 26px/1 "Big Shoulders", sans-serif; white-space: nowrap; }
+.payments .yours { font-size: 21px; font-weight: 700; }
+.payments .yours strong { font-size: 42px; }
+
+/* The torn edge at the bottom is made of small triangles. */
+.receipt {
+  margin: 26px 0;
+  padding: 18px 18px 34px;
+  background: white;
+  --tooth: 12px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}
+.spend { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 2px dashed #c9c2bd; }
+.spend small { font-size: 15px; color: #5b4a3f; }
+.spend .quiet { min-height: 32px; font-size: 15px; font-weight: 500; }
+.receipt-total { display: flex; justify-content: space-between; padding-top: 16px; font-size: 20px; font-weight: 700; }
+.invite strong { letter-spacing: 2px; user-select: all; }
+
+fieldset { margin: 0; padding: 0; border: 0; display: grid; }
+legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+.sharer { display: flex; align-items: center; gap: 12px; min-height: 46px; border-bottom: 2px solid; }
+.sharer input { width: 22px; height: 22px; accent-color: var(--ink); }

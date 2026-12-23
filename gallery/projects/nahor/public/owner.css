@@ -1,0 +1,25 @@
+/* The owner page: calm, dark and easy to read. The one bright thing is who still needs a call. */
+.owner-body { min-height: 100vh; background: var(--chai-deep); }
+.owner-wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+.owner-title { margin: 40px 0 28px; font-size: clamp(38px, 7vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.owner-box { max-width: 440px; }
+.owner-box > p { margin-bottom: 26px; }
+.owner-message { min-height: 28px; margin-top: 14px; font-weight: 600; }
+.owner-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.owner-bar p { font-size: 22px; font-weight: 600; }
+.owner-back { display: inline-block; padding: 12px 0; }
+
+.request-list { margin: 22px 0; }
+.request-card { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; padding: 20px 0; border-top: 2px solid rgb(255 255 255 / .35); }
+.request-card > * { grid-column: 1; }
+.request-card .button { grid-area: 1 / 2 / 4 / 3; background: var(--chai-bright); }
+.request-card.is-called .button { background: none; color: white; box-shadow: inset 0 0 0 2px white; }
+.request-name { font-size: 26px; letter-spacing: -.02em; }
+.request-phone { justify-self: start; padding: 4px 0; font-size: 22px; font-weight: 600; }
+.request-time { font-size: 17px; }
+.practice-tag { margin-left: 10px; font-size: 17px; font-weight: 500; letter-spacing: 0; opacity: .8; }
+
+@media (max-width: 560px) {
+  .request-card .button { grid-area: auto; justify-self: start; margin-top: 10px; }
+  .request-card { grid-template-columns: 1fr; }
+}

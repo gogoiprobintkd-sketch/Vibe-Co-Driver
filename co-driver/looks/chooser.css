@@ -1,0 +1,49 @@
+/* The bar below the page, where you pick a look. It stays plain, so that the looks can be loud. */
+.chooser {
+  position: relative; z-index: 5; display: grid; gap: 10px; padding: 12px clamp(14px, 3vw, 40px) 14px;
+  background: #ffffff; color: #14110f; font: 500 16px/1.4 'Google Sans Flex', sans-serif;
+}
+.names { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.names button {
+  flex: none; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: none; color: inherit;
+  font: 650 16px/1 'Google Sans Flex', sans-serif; cursor: pointer; transition: background 160ms, color 160ms, transform 160ms;
+}
+.names button:hover { background: #ececec; }
+.names button:active, .use:active { transform: scale(.96); }
+.names button[aria-checked=true] { background: #14110f; color: #ffffff; }
+.settings { display: flex; align-items: center; gap: 22px; }
+#fits { flex: 1; }
+.setting { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.setting input[type=color] { width: 48px; height: 44px; padding: 2px; border: 2px solid #14110f; border-radius: 8px; background: none; }
+.setting input[type=checkbox] { width: 24px; height: 24px; accent-color: #14110f; }
+.use {
+  min-height: 48px; padding: 10px 24px; border: 0; border-radius: 99px; background: #14110f; color: #ffffff;
+  font: 650 16px/1.2 'Google Sans Flex', sans-serif; cursor: pointer; transition: transform 160ms;
+}
+.chooser :focus-visible, dialog :focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+dialog {
+  width: min(560px, calc(100vw - 32px)); margin: auto; padding: 28px; border: 0; border-radius: 24px;
+  color: #14110f; font: 400 17px/1.5 'Google Sans Flex', sans-serif;
+}
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog form { display: grid; gap: 14px; }
+dialog h2 { font-size: 28px; font-weight: 750; line-height: 1.1; }
+dialog textarea { width: 100%; padding: 12px; border: 2px solid #14110f; border-radius: 12px; font: inherit; }
+dialog pre { padding: 14px; border-radius: 12px; background: #f0f0f0; font: 15px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.buttons { display: flex; justify-content: space-between; gap: 12px; }
+.back { min-height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: #ececec; font: 650 16px 'Google Sans Flex'; cursor: pointer; }
+
+/* The new look opens like a circle from the button that was pressed. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: open-look 620ms cubic-bezier(.6, 0, .2, 1); }
+@keyframes open-look {
+  from { clip-path: circle(0 at var(--press-x, 50%) var(--press-y, 100%)); }
+  to { clip-path: circle(150vmax at var(--press-x, 50%) var(--press-y, 100%)); }
+}
+
+@media (max-width: 760px) {
+  .settings { flex-wrap: wrap; gap: 6px 18px; }
+  #fits { flex: 1 0 100%; min-height: 2.8em; font-size: 15px; }
+  .use { margin-left: auto; padding: 10px 18px; }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a look</title>
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="each-look.css">
+  <link rel="stylesheet" href="chooser.css">
+</head>
+<body>
+  <!-- One small page, shown in eight looks. Only the look changes, so the choice is easy. -->
+  <main class="stage" id="stage">
+    <canvas id="glaze" aria-hidden="true"></canvas>
+    <canvas id="drawing" aria-hidden="true"></canvas>
+    <form class="content" id="booking">
+      <h1>Make your first bowl on Saturday</h1>
+      <p class="about">Two hours with clay for complete beginners. Apron and chai are included.</p>
+      <fieldset class="times">
+        <legend>Pick a time</legend>
+        <span class="marker" id="marker"></span>
+        <label><input type="radio" name="time" value="10:00"><span>10:00</span></label>
+        <label><input type="radio" name="time" value="13:00" checked><span>13:00</span></label>
+        <label><input type="radio" name="time" value="16:00"><span>16:00</span></label>
+      </fieldset>
+      <button class="book" id="book"><span id="bookWords" role="status">Book a place</span></button>
+    </form>
+    <p class="reading" aria-hidden="true"><span id="heat">0</span>°C in the kiln</p>
+  </main>
+
+  <section class="chooser" aria-label="Choose a look">
+    <div class="names" id="names" role="radiogroup" aria-label="Look"></div>
+    <div class="settings">
+      <p id="fits" aria-live="polite"></p>
+      <label class="setting">Colour <input type="color" id="colour"></label>
+      <label class="setting">Lively <input type="checkbox" id="lively" checked></label>
+      <button class="use" id="use" type="button">Use this look</button>
+    </div>
+  </section>
+
+  <dialog id="answer" aria-labelledby="answerTitle">
+    <form method="dialog">
+      <h2 id="answerTitle">Tell your AI</h2>
+      <label for="ownWords">Anything in your own words? You can also name a site or app you love.</label>
+      <textarea id="ownWords" rows="3" placeholder="Like a hill café on a rainy evening"></textarea>
+      <pre id="message"></pre>
+      <div class="buttons">
+        <button value="close" class="back">Back</button>
+        <button type="button" class="use" id="copy">Copy for my AI</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="looks-info.js"></script>
+  <script src="pot-shape.js"></script>
+  <script src="pot-drawings.js"></script>
+  <script src="glaze.js"></script>
+  <script src="chooser.js"></script>
+</body>
+</html>

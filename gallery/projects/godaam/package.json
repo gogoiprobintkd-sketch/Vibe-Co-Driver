@@ -1,0 +1,10 @@
+{
+  "name": "godaam",
+  "version": "0.1.0",
+  "description": "Godaam: simple stock keeping for a small shop. No outside packages needed.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke-test.js"
+  }
+}

@@ -1,0 +1,39 @@
+/* The look of progress.html */
+:root {
+  --night: #14213d;
+  --card: #1f3056;
+  --soft: #c5d0ea;
+  --road: #3d5287;
+  --yellow: #ffd23f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px 20px 60px;
+  background: var(--night);
+  color: white;
+  font: 17px/1.55 system-ui, sans-serif;
+}
+main { max-width: 860px; margin: auto; }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; overflow-wrap: anywhere; }
+h2 { font-size: 19px; margin: 14px 0 6px; }
+p { margin: .4em 0; overflow-wrap: anywhere; }
+code { background: #0004; padding: 1px 5px; border-radius: 4px; }
+section { background: var(--card); padding: 4px 20px 16px; border-radius: 10px; margin-top: 16px; }
+.soft { color: var(--soft); }
+.point { padding-left: 18px; }
+.point::before { content: "•"; margin-left: -18px; padding-right: 10px; }
+.next { background: var(--yellow); color: var(--night); padding: 18px 20px; border-radius: 10px; font-size: 20px; }
+.steps { list-style: none; padding: 0; margin: 6px 0; }
+.steps li { padding: 5px 0; }
+.road {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px;
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+.road li { border-top: 8px solid var(--road); padding-top: 8px; font-size: 15px; color: var(--soft); }
+.road .done { border-color: var(--yellow); }
+.road .now { border-top: 8px dashed var(--yellow); color: white; font-weight: 700; }

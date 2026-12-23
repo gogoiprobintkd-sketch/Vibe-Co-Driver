@@ -1,0 +1,36 @@
+/* What all four apps share: letters, boxes to fill in, error messages. Colours are in each app. */
+@font-face { font-family: "Google Sans Flex"; src: url("../fonts/google-sans-flex.woff2"); font-weight: 100 1000; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-800.woff2"); font-weight: 800; }
+@font-face { font-family: "Syne"; src: url("../fonts/syne-700.woff2"); font-weight: 700; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-600.woff2"); font-weight: 600; }
+@font-face { font-family: "Big Shoulders"; src: url("../fonts/big-shoulders-800.woff2"); font-weight: 800; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: light; }
+body { margin: 0; font: 17px/1.45 "Google Sans Flex", system-ui, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 480px; margin: 0 auto; padding: 20px 18px 40px; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { min-height: 44px; border: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+form { display: grid; gap: 16px; }
+
+.field { display: grid; gap: 6px; font-weight: 600; }
+.field input, .field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  background: white;
+  color: black;
+  font-weight: 400;
+}
+.problem { padding: 12px 14px; border-radius: 10px; background: #fff0ed; color: #9b1c0a; font-weight: 600; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
