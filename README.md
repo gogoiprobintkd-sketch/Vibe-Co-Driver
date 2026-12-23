@@ -1,5 +1,7 @@
 # Vibe Co-Driver
 
+**[See all three free skills](https://gogoiprobintkd-sketch.github.io/)**: animation styles, Vibe Co-Driver and Living Portfolio.
+
 [![Build with AI. Don't crash. A painted portrait of Probin in front of a road](gallery/front/front-page.webp)](https://gogoiprobintkd-sketch.github.io/Vibe-Co-Driver/)
 
 **[Open the live page](https://gogoiprobintkd-sketch.github.io/Vibe-Co-Driver/)** and scroll.
