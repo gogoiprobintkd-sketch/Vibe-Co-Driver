@@ -1,0 +1,103 @@
+/* The front page: flat blocks of strong colour in front of a painted face. Each chapter brings its own two colours. */
+@font-face { font-family: "Syne"; src: url("../fonts/syne-700.woff2"); font-weight: 700; }
+@font-face { font-family: "Google Sans Flex"; src: url("../fonts/google-sans-flex.woff2"); font-weight: 100 1000; }
+
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; background: #1433ff; }
+body { margin: 0; font: 500 19px/1.45 "Google Sans Flex", system-ui, sans-serif; color: #0b0b2b; }
+h1, h2, h3, p, ul, ol, dl, dd, pre, blockquote { margin: 0; }
+h1, h2 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6vw, 112px); line-height: .95; }
+h2 { font-size: clamp(34px, 4.3vw, 68px); line-height: .98; }
+a { color: inherit; font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+
+#face { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; }
+#face.is-still { background: #1433ff url("face-still.webp") right bottom / cover no-repeat; }
+main { position: relative; }
+.skip { position: absolute; left: -999px; z-index: 2; padding: 14px 20px; background: white; }
+.skip:focus { left: 12px; top: 12px; }
+
+.chapter { height: 230vh; --back: white; --front: #0b0b2b; --mark: #ffe100; }
+.chapter.last { height: auto; }
+.panel { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; gap: 20px; width: min(47vw, 700px); min-height: 100vh; padding: 48px clamp(24px, 3.4vw, 60px); background: var(--back); color: var(--front); }
+.panel.open { background: none; width: 53vw; }
+.panel.open p { max-width: 30ch; font-size: clamp(19px, 1.6vw, 25px); }
+.first { --front: white; }
+#talk { --back: #1433ff; --front: white; --mark: #ffd900; }
+#looks { --back: #0b0b2b; --front: white; --mark: #ff9ccb; }
+#brake { --back: #14060c; --front: white; --mark: #ffe100; }
+#code { --back: #ff9ccb; --front: #00211a; --mark: #ffffff; }
+#stay { --back: #00704f; --front: white; --mark: #ff9ccb; }
+#start { --back: #1a0730; --front: white; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.button { display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; background: #ffe100; color: #0b0b2b; text-decoration: none; transition: transform .15s, background .15s; }
+.button:hover { background: white; }
+.button:active { transform: scale(.95); }
+
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { min-height: 48px; padding: 8px 18px; border: 2px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 650; text-align: left; cursor: pointer; transition: transform .15s, background .15s, color .15s; }
+.choices button:hover { background: color-mix(in srgb, var(--front) 14%, transparent); }
+.choices button:active { transform: scale(.95); }
+.choices button[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: #0b0b2b; }
+.tall { flex-direction: column; }
+.answer { min-height: 4.4em; font-size: clamp(20px, 1.9vw, 28px); font-weight: 600; line-height: 1.3; }
+.answer code { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; }
+.stop strong { color: #ff6a5c; }
+.go strong { color: #7ff0a8; }
+pre { min-height: 13em; padding: 20px; overflow-x: auto; background: #00211a; color: #f6ffe9; font: 16px/1.6 Consolas, Menlo, monospace; }
+
+dl div { padding: 14px 0; border-top: 2px solid; }
+dt { font: 700 clamp(22px, 2vw, 30px)/1.1 "Syne", sans-serif; }
+dd { margin-top: 4px; }
+.panel ul { display: grid; gap: 16px; padding: 0; list-style: none; }
+.honest { font-size: 17px; }
+
+.solid { position: relative; background: white; }
+.solid > header { padding: clamp(72px, 11vw, 170px) clamp(24px, 5vw, 90px) clamp(40px, 5vw, 80px); }
+.solid > header h2 { max-width: 13ch; font-size: clamp(42px, 7.4vw, 124px); line-height: .94; }
+.solid > header p { max-width: 46ch; margin-top: 26px; font-size: 22px; }
+
+/* The works lie on top of each other like posters. */
+#works article { position: sticky; top: 0; display: grid; grid-template-columns: minmax(300px, 1fr) 2fr; gap: clamp(24px, 4vw, 70px); align-items: center; min-height: 100vh; padding: 40px 0 40px clamp(24px, 5vw, 90px); overflow: hidden; background: var(--back); color: var(--front); }
+#works blockquote { margin-bottom: 34px; font: 700 clamp(26px, 2.6vw, 44px)/1.08 "Syne", sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+#works h3 { font-size: 22px; }
+#works p { margin: 4px 0 18px; }
+#works img { display: block; width: 100%; height: auto; }
+#work-court { --back: #ffd23f; --front: #0b0b2b; }
+#work-nahor { --back: #5c0f06; --front: white; }
+#work-sutradhar { --back: #1433ff; --front: white; }
+#work-pahuncha { --back: #ff9ccb; --front: #1b0f3b; }
+#work-godaam { --back: #00704f; --front: white; }
+.more { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: 56px clamp(24px, 5vw, 90px); background: #0b0b2b; color: white; }
+
+#orders { padding: clamp(72px, 10vw, 150px) clamp(24px, 5vw, 90px); background: #ff3d14; color: #1a0730; }
+#orders h2 { max-width: 12ch; font-size: clamp(42px, 7.4vw, 124px); line-height: .94; }
+#orders .by { margin: 22px 0 60px; font-size: 22px; font-weight: 700; }
+#orders ul { padding: 0; list-style: none; }
+#orders li { max-width: 26em; padding: 24px 0; border-top: 3px solid; font: 700 clamp(25px, 3.4vw, 54px)/1.06 "Syne", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  .chapter { height: 240vh; }
+  .panel, .panel.open { position: sticky; top: calc(100vh - var(--tall, 55vh)); width: auto; min-height: 0; padding: 26px 22px 30px; gap: 14px; }
+  .chapter::before { content: ""; display: block; height: 46vh; }
+  .panel.open { background: #1433ff; }
+  .panel.open p { max-width: 44ch; font-size: 18px; }
+  h1 { font-size: clamp(42px, 13vw, 88px); }
+  .choices button { min-height: 44px; padding: 6px 13px; font-size: 17px; }
+  .answer { font-size: 18px; min-height: 4em; }
+  .tall { gap: 6px; }
+  .panel ul { gap: 10px; }
+  .honest { font-size: 15px; }
+  pre { min-height: 0; padding: 14px; font-size: 14px; }
+  dl div { padding: 9px 0; }
+  #works article { grid-template-columns: 1fr; align-content: center; padding: 40px 0 0 22px; }
+  #works article > div { padding-right: 22px; }
+}
+@media (max-width: 700px) { body { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  #works article { position: relative; }
+}

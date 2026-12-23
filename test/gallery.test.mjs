@@ -9,6 +9,7 @@ import { createApp as createKesh, nextDays } from '../gallery/apps/kesh/app.js';
 import { createApp as createRekha } from '../gallery/apps/rekha/app.js';
 import { PROJECTS } from '../gallery/projects-info.js';
 import { options as rekhaOptions, payInPractice } from '../gallery/apps/rekha/practice.js';
+import { judge } from '../co-driver/brake.mjs';
 import { splitEvenly, whoPaysWhom } from '../gallery/apps/hisaab/money.js';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +23,7 @@ await testCodeGetsOld();
 await testPayingOpensLessons();
 testDebtsAlwaysComeOutEven();
 testProjectsAreComplete();
+testFrontPageIsTrue();
 testCodeIsReadable();
 console.log(failures === 0 ? `All ${checks} passed` : `${failures} of ${checks} failed`);
 process.exitCode = failures === 0 ? 0 : 1;
@@ -94,6 +96,20 @@ function testDebtsAlwaysComeOutEven() {
     if (whoPaysWhom(people, [...spends, ...paidBack]).length > 0) isAlwaysEven = false;
   }
   expect(isAlwaysEven, 'hisaab leaves everybody even in 200 trips');
+}
+
+// The front page shows answers of the brake and pictures. They must be the real ones.
+function testFrontPageIsTrue() {
+  const page = fs.readFileSync(path.join(repo, 'gallery', 'front', 'front.js'), 'utf8');
+  const examples = [...page.matchAll(/command: '([^']+)',\s+stop: (?:'([^']+)'|null)/g)];
+  expect(examples.length === 4, 'the front page has 4 brake examples');
+  for (const [, command, reason] of examples) {
+    expect(judge('Bash', { command }, repo) === (reason ?? null), `the front page tells the truth about ${command}`);
+  }
+  for (const [, picture] of page.matchAll(/picture: '([^']+)'/g)) {
+    const file = path.join(repo, 'gallery', 'projects', 'pictures', `${picture}.webp`);
+    expect(fs.existsSync(file), `the front page has the picture ${picture}`);
+  }
 }
 
 // Our own code must pass our own rule.

@@ -3,27 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vibe Co-Driver gallery</title>
-  <link rel="stylesheet" href="shared/base.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script type="module" src="gallery.js"></script>
+  <title>Vibe Co-Driver: build with AI, don't crash</title>
+  <meta name="description" content="Free rules that turn your AI into a co-driver: it plans, explains, checks and brakes while it builds your website or app.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="front/front.css">
+  <script defer src="front/face-frames.min.js"></script>
+  <script defer src="front/colours.js"></script>
+  <script defer src="front/painting.js"></script>
+  <script defer src="front/face.js"></script>
+  <script defer src="front/front.js"></script>
 </head>
 <body>
-  <header class="sign">
-    <h1>Built with a co-driver</h1>
-    <p>Four full projects and four small apps. Look at the screens, follow the code from the first line to the last, and see what happens when somebody attacks.</p>
-    <nav class="directions" aria-label="Full projects" id="project-directions"></nav>
-  </header>
-  <div id="projects"></div>
-  <header class="sign">
-    <h2>Four small apps to break yourself</h2>
-    <p>These run inside this page. Use them here, then attack them with one press.</p>
-    <nav class="directions" aria-label="Small apps" id="app-directions"></nav>
-  </header>
-  <div id="apps"></div>
-  <footer class="sign">
-    <p>These are samples with made-up brands and people. Each one lists what it still needs before real customers use it.</p>
-    <p><a href="https://github.com/gogoiprobintkd-sketch/Vibe-Co-Driver">Get Vibe Co-Driver on GitHub</a></p>
-  </footer>
+  <canvas id="face" role="img" aria-label="A painted, moving portrait of Probin, who made Vibe Co-Driver"></canvas>
+  <a class="skip" href="#built">Skip to what it built</a>
+
+  <main>
+    <section class="chapter first" id="top">
+      <div class="panel open">
+        <h1>Build with AI. Don’t crash.</h1>
+        <p>Vibe Co-Driver sits beside you while AI makes your website or app. It explains the road, checks every turn, and brakes before an accident.</p>
+        <p class="actions"><a class="button" href="https://github.com/gogoiprobintkd-sketch/Vibe-Co-Driver">Get it free on GitHub</a> <a href="#built">See what it built</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="talk">
+      <div class="panel">
+        <h2>It talks like a person</h2>
+        <p>Use your own language. When a hard word is needed, you get one plain sentence. Try a word:</p>
+        <div class="choices" id="words" role="group" aria-label="Hard words"></div>
+        <p class="answer" id="word-answer" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="looks">
+      <div class="panel">
+        <h2>It asks how it should look</h2>
+        <p>Say it in your own words, name a site you love, or pick by looking. Eight looks are ready. Try them on my face:</p>
+        <div class="choices" id="look-names" role="group" aria-label="Looks"></div>
+        <p><a href="../co-driver/looks/index.html">Open the live looks</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="brake">
+      <div class="panel">
+        <h2>It finds the danger first</h2>
+        <p>Open doors, leaked keys, prices a buyer can change: a free check looks for 33 kinds of mistakes. And a brake pauses the AI before damage. Let the AI try something:</p>
+        <div class="choices tall" id="commands" role="group" aria-label="What the AI wants to run"></div>
+        <p class="answer" id="brake-answer" aria-live="assertive"></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="code">
+      <div class="panel">
+        <h2>You can read the code</h2>
+        <p>No secret language. Files start by saying what they do, and names are whole words. This is the delivery fee of a real shop below:</p>
+        <div class="choices" role="group" aria-label="Two ways to write the same code">
+          <button type="button" data-code="readable" aria-pressed="true">With the co-driver</button>
+          <button type="button" data-code="puzzle" aria-pressed="false">As a puzzle</button>
+        </div>
+        <pre tabindex="0"><code id="code-text"></code></pre>
+      </div>
+    </section>
+
+    <section class="chapter" id="stay">
+      <div class="panel">
+        <h2>It stays after launch</h2>
+        <p>Apps get old, break and grow. Say one of these at any time:</p>
+        <dl>
+          <div><dt>Check my app</dt><dd>An audit: security, logins, payments, data, speed. Worst first, with proof.</dd></div>
+          <div><dt>Help, it broke</dt><dd>A calm way back to the version that worked.</dd></div>
+          <div><dt>Explain</dt><dd>Your own app, in plain words.</dd></div>
+          <div><dt>Launch</dt><dd>A clear yes or no, before real customers come.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="solid" id="built">
+      <header>
+        <h2>One sentence went in. These came out.</h2>
+        <p>An AI got this repo and a short request. It planned, built, tested and checked each one. The badminton court is exactly as the AI left it. The other four got their final look by hand, with Claude.</p>
+      </header>
+      <div id="works"></div>
+      <p class="more"><a class="button" href="workshop.html">Open the workshop</a> Follow the code of the four projects, and attack four small apps yourself.</p>
+    </section>
+
+    <section class="solid" id="orders">
+      <h2>What I told it to be</h2>
+      <p class="by">Probin, who made it</p>
+      <ul>
+        <li>Teach like a driving teacher. The person has never sat in a car.</li>
+        <li>Any human must be able to read the code, from start to end.</li>
+        <li>People enjoy the app, not the code. So no dead, still screens.</li>
+        <li>Ask what look they want. Give them options.</li>
+        <li>Find the holes: logins, OTP, payments, security.</li>
+        <li>Save their tokens. Read only what is needed.</li>
+        <li>Websites and apps. Nothing else.</li>
+      </ul>
+    </section>
+
+    <section class="chapter last" id="start">
+      <div class="panel">
+        <h2>You steer. It has the brake.</h2>
+        <ul>
+          <li><strong>AI on your computer</strong> (Claude Code, Codex, Cursor): download it, run one command, say “Start”.</li>
+          <li><strong>AI website</strong> (ChatGPT, Claude, Gemini): attach one file, say “Start”.</li>
+          <li><strong>Lovable, Bolt, Replit:</strong> paste one text.</li>
+        </ul>
+        <p class="actions"><a class="button" href="https://github.com/gogoiprobintkd-sketch/Vibe-Co-Driver#start-in-2-minutes">Get it free on GitHub</a></p>
+        <p class="honest">It cannot promise that an app is fully secure, and small AI models do not follow it well. So far it is tested with Claude. For health data or large payments, also ask a professional.</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

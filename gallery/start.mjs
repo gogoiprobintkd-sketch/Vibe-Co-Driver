@@ -22,12 +22,18 @@ const FILE_TYPES = {
   '.webp': 'image/webp',
 };
 const PROTECTION = {
-  'Content-Security-Policy': 'default-src \'self\'; style-src \'self\' \'unsafe-inline\'; frame-ancestors \'self\'',
+  'Content-Security-Policy': [
+    'default-src \'self\'',
+    'img-src \'self\' data:', // The face on the front page is kept inside a script.
+    'style-src \'self\' \'unsafe-inline\'',
+    'frame-ancestors \'self\'',
+  ].join('; '),
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer', // Private links must not travel to other websites.
 };
 
 const galleryFolder = path.dirname(fileURLToPath(import.meta.url));
+const looksFolder = path.join(galleryFolder, '..', 'co-driver', 'looks');
 const appName = process.argv[2];
 const isProject = PROJECTS.includes(appName);
 const app = appName && !isProject ? await loadApp(appName) : null;
@@ -112,8 +118,10 @@ function sendJson(response, status, body) {
 
 function sendFile(response, pathname) {
   const wanted = decodeURIComponent(pathname.endsWith('/') ? pathname + 'index.html' : pathname);
-  const file = path.join(galleryFolder, wanted);
-  const isInside = file.startsWith(galleryFolder + path.sep); // "../../secret.txt" must not work.
+  const isLook = wanted.startsWith('/co-driver/looks/'); // The front page links to the live looks.
+  const folder = isLook ? looksFolder : galleryFolder;
+  const file = path.join(folder, isLook ? wanted.slice('/co-driver/looks'.length) : wanted);
+  const isInside = file.startsWith(folder + path.sep); // "../../secret.txt" must not work.
   const type = FILE_TYPES[path.extname(file)];
   if (!isInside || !type || !fs.existsSync(file)) {
     return sendJson(response, 404, { error: 'This page does not exist.' });

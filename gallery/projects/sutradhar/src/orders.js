@@ -23,6 +23,7 @@ function makeOrderCode() {
   return `SS-${code}`;
 }
 
+// Big orders travel free.
 export function deliveryFeeFor(itemsTotal) {
   return itemsTotal >= FREE_DELIVERY_FROM_RUPEES ? 0 : DELIVERY_FEE_IN_RUPEES;
 }

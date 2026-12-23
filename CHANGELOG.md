@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.0, 23 December 2026
+
+- **A new front page for the gallery.** Scroll through what the co-driver does, try the brake and the looks, and see what it built. The old gallery page is now the workshop.
+
 ## 1.1.0, 23 December 2026
 
 - **Looks.** The user chooses how the app looks: own words, 8 live examples, or "you choose". The choice is saved in `LOOK.md`.

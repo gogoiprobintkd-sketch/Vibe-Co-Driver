@@ -1,5 +1,7 @@
 # Vibe Co-Driver
 
+[![Build with AI. Don't crash. A painted portrait of Probin in front of a road](gallery/front/front-page.webp)](gallery/index.html)
+
 **You build with AI. This makes the AI teach, check and brake.**
 
 You would not drive on a highway on your first day in a car. But with AI, people put an app with real customers and real money online in one weekend, and nobody tells them which part can crash.
@@ -67,6 +69,8 @@ The looks are a start, not a template: the AI has to bring in your subject, so t
 An app you cannot read is an app you cannot trust. The AI has to write code that a person can follow from the first line to the last: every file starts by saying what it does, names are full words, each line does one thing, and comments say why. The free checker marks files that break this. The code in this repo follows the same rules.
 
 ## The gallery
+
+Open `gallery/index.html` with a double click. The front page shows what the co-driver does, with a face that is painted again in every chapter. From there you reach the workshop with all projects.
 
 Every project has three parts: **UI**, to see it and why it is easy. **Code**, to follow one press of a button through the real files. **Security**, to see who might attack it and what stops them.
 
