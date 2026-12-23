@@ -39,7 +39,7 @@ Build order: [x] products + drawings [x] database [x] cart + checkout [x] track 
 ## How to run
 - Start: `node server.js`, then open http://localhost:3000 (stop: Ctrl+C)
 - Other port: set `PORT` (PowerShell: `$env:PORT=4000`)
-- Test: `node --test test/`
+- Test: `node --test`
 - Reset demo data: stop server, delete `data/shop.db`, start again.
 - Go back: each Git save is a point to return to. Say "go back to the last good version".
 

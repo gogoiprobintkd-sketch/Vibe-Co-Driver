@@ -4,7 +4,7 @@
 Open problems that harm people today: 0. Fixed in this round: 6. Left for launch time: 3.
 
 ## What I tested
-- `node --test test/` runs 18 checks, all pass. They cover: pages and drawings load, secret files cannot be opened, price comes from our own list, stock goes down, two buyers cannot take the last item, a failed order takes no stock, order lookup needs code AND phone, owner pages refuse visitors, 5 wrong passwords are blocked, status steps cannot be skipped, cancelling returns stock, proxy addresses, backups, erasing customer data.
+- `node --test` runs 18 checks, all pass. They cover: pages and drawings load, secret files cannot be opened, price comes from our own list, stock goes down, two buyers cannot take the last item, a failed order takes no stock, order lookup needs code AND phone, owner pages refuse visitors, 5 wrong passwords are blocked, status steps cannot be skipped, cancelling returns stock, proxy addresses, backups, erasing customer data.
 - `node server.js` started for real: home page 200, drawing 200, owner data without login 401, `/.env` 404, `/data/shop.db` 404.
 - `node co-driver/check.mjs`: 0 serious, 0 smaller.
 - After the D: drive stopped mid-work, all files were checked: nothing was missing or damaged, Git was clean.

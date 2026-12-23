@@ -127,6 +127,7 @@ function testProjectsAreComplete() {
     }
     const words = project.testCommand.split(' ').slice(1);
     const run = spawnSync(process.execPath, words, { cwd: repo, encoding: 'utf8' });
+    if (run.status !== 0) console.log(run.stdout.slice(-3000), run.stderr.slice(-1000));
     expect(run.status === 0, `${project.id} passes its own tests`);
   }
 }

@@ -1,5 +1,5 @@
 // Starts the shop on a spare port with a throw-away in-memory database, then tries it like a customer and the owner.
-// Run with:  node --test test/
+// Run with:  node --test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';

@@ -88,7 +88,7 @@ export const PROJECTS = [
       { say: 'It saves the order with its own prices.', look: 'placeOrder' },
       { say: 'It takes the items out of the stock.', look: 'takeFromStock' },
     ],
-    testCommand: 'node --test gallery/projects/sutradhar/test/',
+    testCommand: 'node --test gallery/projects/sutradhar/test/*.test.js',
     attacks: [
       {
         name: 'Pay 1 rupee for a notebook',
